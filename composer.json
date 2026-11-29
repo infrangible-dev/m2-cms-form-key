@@ -2,7 +2,7 @@
     "name": "infrangible/m2-cms-form-key",
     "description": "Adds a widget that inserts the security form key into hand-built forms in CMS pages and blocks, so these forms can post to Magento.",
     "type": "magento2-module",
-    "version": "1.0.1",
+    "version": "2.0.0",
     "license": "MIT",
     "keywords": [
         "Magento",
@@ -13,7 +13,7 @@
         "CMS form widget",
         "custom forms in CMS blocks"
     ],
-    "homepage": "https://github.com/infrangible-dev/m2-cms-form-key",
+    "homepage": "https://www.infrangible.dev/modules/cms-form-key",
     "authors": [
         {
             "name": "Andreas Knollmann",
@@ -23,9 +23,13 @@
         }
     ],
     "require": {
-        "php": ">=7.1",
-        "magento/framework": "~102.0.0|~103.0.0",
-        "infrangible/m2-foundation": "~2.2.0"
+        "php": ">=8.1",
+        "infrangible/m2-foundation": "~3.0.2",
+        "magento/framework": "~103.0.6",
+        "magento/module-widget": "~101.2.6"
+    },
+    "require-dev": {
+        "infrangible/phpstan-magento": "~1.2.0"
     },
     "autoload": {
         "files": [

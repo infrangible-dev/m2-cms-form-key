@@ -2,12 +2,12 @@
 
 <!--
  * @author      Andreas Knollmann
- * @copyright   2014-2024 Softwareentwicklung Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
  * @license     http://www.opensource.org/licenses/mit-license.php MIT
 -->
 <widgets xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Widget:etc/widget.xsd">
     <widget class="Infrangible\CmsFormKey\Block\Widget\FormKey" id="cms_form_key">
-        <label>CMS Form Key</label>
-        <description>Adds a hidden input field with the current form key.</description>
+        <label translate="true">CMS Form Key</label>
+        <description translate="true">Adds the hidden form key field to a form in the content, so that Magento accepts its submissions.</description>
     </widget>
 </widgets>

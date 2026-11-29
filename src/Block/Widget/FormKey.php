@@ -2,64 +2,32 @@
 
 declare(strict_types=1);
 
+/**
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+ */
+
 namespace Infrangible\CmsFormKey\Block\Widget;
 
-use Magento\Framework\App\Response\Http;
-use Magento\Framework\App\ResponseInterface;
-use Magento\Framework\Exception\LocalizedException;
-use Magento\Framework\View\Element\AbstractBlock;
-use Magento\Framework\View\Element\Template\Context;
+use Magento\Framework\View\Element\FormKey as FormKeyBlock;
 use Magento\Widget\Block\BlockInterface;
 
 /**
- * @author      Andreas Knollmann
- * @copyright   2014-2024 Softwareentwicklung Andreas Knollmann
- * @license     http://www.opensource.org/licenses/mit-license.php MIT
+ * Widget for CMS content that outputs the hidden form key field of Magento's own forms.
  */
-class FormKey
-    extends AbstractBlock
-    implements BlockInterface
+class FormKey extends FormKeyBlock implements BlockInterface
 {
-    /** @var \Magento\Framework\Data\Form\FormKey */
-    protected $formKey;
-
-    /** @var ResponseInterface */
-    protected $response;
-
-    public function __construct(
-        Context $context,
-        \Magento\Framework\Data\Form\FormKey $formKey,
-        ResponseInterface $response,
-        array $data = [])
-    {
-        parent::__construct($context, $data);
-
-        $this->formKey = $formKey;
-        $this->response = $response;
-    }
-
     /**
-     * @throws LocalizedException
-     */
-    public function getFormKey(): string
-    {
-        return $this->formKey->getFormKey();
-    }
-
-    /**
-     * @throws LocalizedException
+     * Returns the hidden input field with the form key of the visitor.
+     *
+     * @return string
      */
     protected function _toHtml(): string
     {
-        return '<input name="form_key" type="hidden" value="' . $this->getFormKey() . '" />';
-    }
-
-    protected function _afterToHtml($html): string
-    {
-        if ($this->response instanceof Http) {
-            $this->response->setNoCacheHeaders();
-        }
-
-        return parent::_afterToHtml($html);
+        return sprintf(
+            '<input name="form_key" type="hidden" value="%s" />',
+            $this->_escaper->escapeHtmlAttr($this->getFormKey())
+        );
     }
 }
